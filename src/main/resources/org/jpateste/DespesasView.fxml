@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.lang.*?>
+
+<VBox fx:id="root" alignment="TOP_CENTER" spacing="15.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/21"
+      fx:controller="org.jpateste.DespesasController"> <padding>
+    <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+</padding>
+
+    <Label text="Cadastro de Despesas Pessoais" style="-fx-font-size: 18pt; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" percentWidth="20" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="80" />
+        </columnConstraints>
+
+        <Label text="Descrição:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="descricaoField" promptText="Aluguel, Mercado, Gasolina" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Valor (R$):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="valorField" promptText="0.00" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Data:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dataPicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Categoria:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="categoriaCombo" prefWidth="200" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button text="➕ Adicionar Despesa" onAction="#adicionarDespesa" />
+        <Button text="✏️ Atualizar Selecionada" onAction="#atualizarDespesa" />
+        <Button text="🗑️ Excluir Selecionada" onAction="#excluirDespesa" />
+    </HBox>
+
+    <Separator />
+
+    <TableView fx:id="despesasTable" VBox.vgrow="ALWAYS" />
+
+    <Label fx:id="totalLabel" text="Total de Despesas: R$ 0.00" style="-fx-font-size: 16pt; -fx-font-weight: bold;" />
+
+</VBox>
